@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: sk-f474787d5d9143539e7736aa353808a7
+      model-name: deepseek-v4-pro
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com
+      timeout: 100s
+      max-retries: 2
+    # 新增：通义 embedding 兼容配置
+    embedding-model:
+      api-key: sk-fcfca0a7e3764bf1a9e08905dfa1587f
+      model-name: text-embedding-v3
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      timeout: 100s
+      log-requests: true
+      log-responses: true
+    # 新增：deepseek流式输出 配置
+    streaming-chat-model:
+      api-key: sk-f474787d5d9143539e7736aa353808a7
+      model-name: deepseek-v4-pro
+      base-url: https://api.deepseek.com
+      timeout: 100s
+      log-requests: true
+      log-responses: true
+
+
+logging:
+  level:
+    root: info
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/chat
+  datasource:
+    url: jdbc:mysql://localhost:3306/小伊智能助手?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+knife4j:
+  enable: true
+  production: false
+  basic:
+    enable: false
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
